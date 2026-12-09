@@ -562,7 +562,7 @@ function renderActiveLab(workspace) {
         <div class="lab-heading-block">
           <h2>${escapeHtml(lab.title)}</h2>
         </div>
-        ${misconceptionHits.length ? `<div class="target-notice">${misconceptionHits.length} diagnostic response${misconceptionHits.length === 1 ? '' : 's'} point here. The lab is matched to the named misconception, not to a generic score.</div>` : ''}
+        ${misconceptionHits.length ? `<div class="target-notice">${misconceptionHits.length} diagnostic response${misconceptionHits.length === 1 ? ' points' : 's point'} here. The lab is matched to the named misconception, not to a generic score.</div>` : ''}
         ${predictionStep}
         <section class="poe-step ${progress.predictionLocked ? 'current' : 'locked'} ${observationReady ? 'complete' : ''}">
           <h3>Observe</h3>

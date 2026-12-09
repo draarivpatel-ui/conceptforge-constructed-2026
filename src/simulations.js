@@ -845,7 +845,7 @@ function renderCircuit(ctx, sim, width, height) {
   ctx.fill();
   ctx.stroke();
   drawLabel(ctx, x2 - 116, (resistorY1 + resistorY2) / 2 + 4, 'V', GOLD, 'center', 16);
-  drawLabel(ctx, x2 - 116, (resistorY1 + resistorY2) / 2 + 45, `${formatFixed(telemetry.voltageDrop, 2)} V`, GOLD, 'center', 11);
+  drawLabel(ctx, x2 - 116, (resistorY1 + resistorY2) / 2 + 58, `${formatFixed(telemetry.voltageDrop, 2)} V`, GOLD, 'center', 11);
 
   if (telemetry.topology === 'parallel') {
     ctx.strokeStyle = 'rgba(19, 32, 48, 0.66)';
