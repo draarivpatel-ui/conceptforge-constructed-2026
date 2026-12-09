@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="ConceptForge is an offline misconception-diagnostic and Predict-Observe-Explain physics studio.">
+  <title>ConceptForge</title>
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="app-header">
+    <a class="brand" href="#diagnostic" aria-label="ConceptForge home">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect x="5" y="5" width="34" height="34" rx="9" fill="#132030"></rect>
+        <path d="M14 29 L22 13 L30 29" fill="none" stroke="#F8F7F4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="22" cy="22" r="3.5" fill="#C2592B"></circle>
+        <path d="M13 32 H31" stroke="#0D7377" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+      <span>ConceptForge</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a class="nav-link" data-route="diagnostic" href="#diagnostic">Diagnostic</a>
+      <a class="nav-link" data-route="graph" href="#graph">Knowledge map</a>
+      <a class="nav-link" data-route="labs" href="#labs">POE labs</a>
+      <a class="nav-link" data-route="calibration" href="#calibration">Calibration</a>
+    </nav>
+    <button class="header-reset" type="button" data-action="reset-session">Reset local session</button>
+  </header>
+
+  <section class="mastery-strip" aria-label="Live session mastery">
+    <div class="strip-item">
+      <strong id="strip-mastered">0/13</strong>
+      <span>concepts mastered</span>
+    </div>
+    <div class="strip-item misconception-tone">
+      <strong id="strip-misconceptions">0</strong>
+      <span>active misconception nodes</span>
+    </div>
+    <div class="strip-item">
+      <strong id="strip-calibration">not yet</strong>
+      <span>confidence calibration</span>
+    </div>
+    <div class="strip-item">
+      <strong id="strip-gain">pending</strong>
+      <span>Hake gain g</span>
+    </div>
+    <div class="strip-progress" aria-hidden="true"><span id="strip-progress-bar"></span></div>
+  </section>
+
+  <main id="main" tabindex="-1">
+    <section class="view" data-view="diagnostic" aria-labelledby="diagnostic-view-title">
+      <div class="section-title-row">
+        <h1 id="diagnostic-view-title">Misconception Diagnostic Engine</h1>
+      </div>
+      <div class="diagnostic-layout">
+        <aside class="probe-rail" id="probe-list" aria-label="Diagnostic probe list"></aside>
+        <section class="probe-workspace" id="probe-workspace" aria-label="Active diagnostic probe"></section>
+        <aside class="evidence-panel" id="evidence-panel" aria-label="Diagnostic evidence" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="view" data-view="graph" aria-labelledby="graph-view-title" hidden>
+      <div class="section-title-row">
+        <h1 id="graph-view-title">Prerequisite Knowledge Map</h1>
+      </div>
+      <div class="graph-layout">
+        <div class="graph-canvas-shell">
+          <svg id="concept-graph" viewBox="0 0 1100 620" role="group" aria-label="Interactive prerequisite concept graph"></svg>
+          <div class="graph-legend" aria-label="Graph state legend">
+            <span><i class="legend-swatch untested"></i>untested</span>
+            <span><i class="legend-swatch active-misconception"></i>active misconception</span>
+            <span><i class="legend-swatch fragile"></i>fragile</span>
+            <span><i class="legend-swatch mastered"></i>mastered</span>
+            <span><i class="legend-swatch blocked"></i>blocked</span>
+          </div>
+        </div>
+        <aside class="concept-inspector" id="concept-inspector" aria-label="Concept inspector"></aside>
+      </div>
+    </section>
+
+    <section class="view" data-view="labs" aria-labelledby="labs-view-title" hidden>
+      <div class="section-title-row">
+        <h1 id="labs-view-title">Predict-Observe-Explain Sandboxes</h1>
+      </div>
+      <div class="lab-tabs" id="lab-tabs" role="tablist" aria-label="Counter-example laboratories"></div>
+      <div id="lab-workspace"></div>
+    </section>
+
+    <section class="view" data-view="calibration" aria-labelledby="calibration-view-title" hidden>
+      <div class="section-title-row">
+        <h1 id="calibration-view-title">Mastery Calibration and Evaluation Blueprint</h1>
+      </div>
+      <div class="calibration-layout">
+        <section class="calibration-card plot-card" aria-labelledby="calibration-plot-title">
+          <h2 id="calibration-plot-title">Confidence versus correctness</h2>
+          <svg id="calibration-plot" role="img" aria-label="Calibration quadrant scatter plot"></svg>
+          <div class="calibration-summary" id="calibration-summary"></div>
+        </section>
+        <aside class="calibration-card gain-card" id="learning-gain-panel" aria-label="Hake normalized learning gain"></aside>
+        <section class="calibration-card report-card" aria-labelledby="report-title">
+          <h2 id="report-title">Session diagnostic report</h2>
+          <p>Download a local record of first attempts, confidence, misconception diagnoses, laboratory reconciliation, concept mastery, and learning gain. Nothing leaves the browser unless the learner chooses to share the file.</p>
+          <div class="report-actions">
+            <button class="button primary" type="button" data-action="download-json">Download JSON</button>
+            <button class="button secondary" type="button" data-action="download-markdown">Download Markdown</button>
+          </div>
+        </section>
+      </div>
+      <section class="evaluation-blueprint" id="evaluation-blueprint" aria-label="Evaluation and pedagogy plan"></section>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript-warning">ConceptForge needs JavaScript because its diagnostic classifier, graph, simulations, and local reports run entirely in the browser.</div>
+  </noscript>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

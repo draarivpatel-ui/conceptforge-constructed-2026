@@ -1,0 +1,18 @@
+{
+  "name": "conceptforge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Misconception-diagnostic and Predict-Observe-Explain first-principles physics studio for ConstructEd 2026.",
+  "scripts": {
+    "test": "node --test tests/test_conceptforge.mjs"
+  },
+  "keywords": [
+    "education",
+    "physics",
+    "misconceptions",
+    "predict-observe-explain",
+    "static-web-app"
+  ],
+  "license": "UNLICENSED"
+}
